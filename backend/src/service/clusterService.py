@@ -8,17 +8,23 @@ from config.mongo import db
 ###############
 NUM_CLUSTERS = 5
 MAX_ITERATIONS = 20
-# TODO Fix so this is dynamic
-NUMBER_OF_WORDS = 706
+NUMBER_OF_WORDS = 0
 
 def get_clusters():  
   blogs = db.get_blogs()
+  
+  global NUMBER_OF_WORDS
+  NUMBER_OF_WORDS = _get_num_words(blogs[0])
   
   min_values, max_values = _get_min_max_values(blogs)
   
   clusters = _create_cluster(min_values, max_values)
   
   return _assign_blogs_to_clusters(clusters, blogs)
+
+def _get_num_words(blog):
+  words = blog['words']
+  return len(words)
   
 def _get_min_max_values(blogs):
   values = [None] * len(blogs[0]['words'])
