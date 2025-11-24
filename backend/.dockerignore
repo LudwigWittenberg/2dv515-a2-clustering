@@ -1,0 +1,57 @@
+# Python-filer att ignorera
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Miljöfiler
+.env
+*.env
+
+# OS / editor / IDE-filer
+.vscode/
+.idea/
+.DS_Store
+
+# Git
+.git
+.gitignore
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+.venv/
+.git/
+.gitignore
+Dockerfile
+docker-compose.yml
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment files
+.env
+*.env
+
+# Editor/IDE files
+.vscode/
+.idea/
+.DS_Store
+
+# Git
+.git
+.gitignore
+
+# Virtual environments
+env/
+.venv/
+
+# Docker / Compose
+Dockerfile
+docker-compose.yml
+docker-compose*.yml
