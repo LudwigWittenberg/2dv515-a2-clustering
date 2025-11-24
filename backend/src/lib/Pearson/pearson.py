@@ -1,4 +1,5 @@
 from math import sqrt
+from lib.Blog.word_count import word_count
 
 class Pearson:
   def __init__(self, centroid, blog):
@@ -13,12 +14,13 @@ class Pearson:
     sumBsq = 0
     pSum = 0
     
-    # Maybe dont hardoce
+    # TODO Maybe dont hardoce
     number_of_words = 706
 
     for i in range(1, number_of_words):
+      # TODO FIX THIS
       cntA = self.centroid.word_count(i)
-      cntB = self.blog.word_count(i)
+      cntB = word_count(i, self.blog['words'])
       
       sumA += cntA
       sumB += cntB
