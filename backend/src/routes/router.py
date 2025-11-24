@@ -9,6 +9,6 @@ home_controller = HomeController()
 def read_root():
   return { "message": "Hello, Welcome to the backend!" }
 
-@router.get("/home")
-def read_root():
-  return home_controller.index()
+@router.get("/blogs")
+def read_blogs():
+  return home_controller.blogs()

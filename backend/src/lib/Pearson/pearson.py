@@ -1,5 +1,5 @@
 from math import sqrt
-from lib.Blog.word_count import word_count
+from utils.word_count import word_count
 
 class Pearson:
   def __init__(self, centroid, blog):

@@ -55,7 +55,7 @@ for index in range(NUM_CENTROIDS):
   
 # Iteration
 MAX_ITERATIONS = 20
-for i in range(MAX_ITERATIONS):
+for _ in range(MAX_ITERATIONS):
   for cluster in clusters:
     cluster.clear_assignments()
   
@@ -70,7 +70,7 @@ for i in range(MAX_ITERATIONS):
       
       if cDist < distance:
         best = cluster
-        distance = cDist
+        distance = cDist  
     
     best.assign(blog)
   

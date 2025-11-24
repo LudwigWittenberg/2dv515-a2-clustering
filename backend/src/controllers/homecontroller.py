@@ -1,10 +1,10 @@
 from fastapi import HTTPException
 from lib.error import Error
-
+from service.clusterService import get_clusters
 class HomeController:
-  def index(self):
+  def blogs(self):
     try:
-      return { "message": "Hello from the controller"}
+      return get_clusters()
     except Error as e:
       raise HTTPException(
         status_code=e.code or 500,
