@@ -1,28 +1,33 @@
 import { useEffect, useState } from 'react'
-import './App.css'
 import { fetcher } from './lib/fetcher'
+import { Cluster } from './components/Cluster'
+import type { ClusterType } from './types'
 
 function App() {
-  const [message, setMessage] = useState('')
+  const [data, setData] = useState<ClusterType[] | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
 
-
-  const URL = 'http://localhost:8000/'
+  const URL = 'http://localhost:8000/api/blogs'
 
   useEffect(() => {
     const getData = async () => {
       const result = await fetcher(URL)
-      console.log(result)
-      
-      setMessage(result.message || '')
+
+      setData(result)
+      setIsLoading(false)
     }
     getData()
   }, [])
 
   return (
     <>
-      <h1>Ludde</h1>
-      <div>Hejsan</div>
-      {message}
+      {isLoading ? (
+        <div className="center">
+          <h1>Loading...</h1>
+        </div>
+      ) : (
+        Array.isArray(data) && data.map((cluster: ClusterType, idx: number) => <Cluster key={idx} cluster={cluster} />)
+      )}
     </>
   )
 }

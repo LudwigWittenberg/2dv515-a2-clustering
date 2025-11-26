@@ -2,6 +2,7 @@ from lib.Cluster.cluster import Cluster
 import random
 from lib.Pearson.pearson import Pearson
 from config.mongo import db
+from utils.word_count import word_count
 
 ###############
 # Variables
@@ -20,7 +21,18 @@ def get_clusters():
   
   clusters = _create_cluster(min_values, max_values)
   
-  return _assign_blogs_to_clusters(clusters, blogs)
+  for i in range(MAX_ITERATIONS):
+    _clear_assignments(clusters)
+    _assign_blogs_to_clusters(clusters, blogs)
+    _recalculate_centroids(clusters)
+    
+    print(f"Iteration: {i}")
+    for cluster in clusters:
+      print(f"Cluster {cluster.name}, Total Blogs: {cluster.num_assignments}")
+    
+    print()
+  
+  return clusters
 
 def _get_num_words(blog):
   words = blog['words']
@@ -53,33 +65,56 @@ def _create_cluster(min_values, max_values):
   clusters = []
   
   for index in range(NUM_CLUSTERS):
+    # Just for the cluster name
     CLUSTER_NAME = index + 1
     cluster = Cluster(CLUSTER_NAME, NUMBER_OF_WORDS)
+    
     for i in range(NUMBER_OF_WORDS):
       value = random.randint(min_values[i], max_values[i])
       cluster.set_word_count(i, value)
+      
     clusters.append(cluster)
   
   return clusters
 
+def _clear_assignments(clusters):
+  for cluster in clusters:
+    cluster.clear_assignments()
+
 def _assign_blogs_to_clusters(clusters, blogs):
-  for _ in range(MAX_ITERATIONS):
-    for cluster in clusters:
-      cluster.clear_assignments()
+  for blog in blogs:   
+    best_cluster = _find_best_cluster(clusters, blog)
     
-    for blog in blogs:
-      distance = float('inf')
-      best_cluster = None
+    best_cluster.assign(blog)
+
+def _find_best_cluster(clusters, blog):
+  best_cluster = None
+  distance = float('inf')
+  
+  for cluster in clusters:
+    pearson = Pearson(cluster, blog, NUMBER_OF_WORDS)
+    cluster_distance = pearson.distance()
+    
+    if cluster_distance < distance:
+      best_cluster = cluster
+      distance = cluster_distance
       
-      # Nearest Cluster
-      for cluster in clusters:
-        pearson = Pearson(cluster, blog)
-        cluster_distance = pearson.distance()
+  return best_cluster
+
+def _recalculate_centroids(clusters):
+  for cluster in clusters:
+    if len(cluster.assignments) == 0:
+      continue
+      
+    for index in range(NUMBER_OF_WORDS):
+      average = 0
+      
+      blogs = cluster.assignments
+      for blog in blogs:
+        blog_words = blog['words']
+        average += word_count(index, blog_words)
+      
+      average /= len(blogs)
+      
+      cluster.set_word_count(index, average)
         
-        if cluster_distance < distance:
-          best_cluster = cluster
-          distance = cluster_distance
-      
-      best_cluster.assign(blog)
-    
-  return clusters
