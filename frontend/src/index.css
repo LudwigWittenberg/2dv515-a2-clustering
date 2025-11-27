@@ -47,3 +47,7 @@ td {
   width: 100%;
   display: table-cell;
 }
+
+.title {
+  margin-top: 20px;
+}

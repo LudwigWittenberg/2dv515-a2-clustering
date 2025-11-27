@@ -2,7 +2,8 @@ export type ClusterType = {
   name: string,
   num_assignments: number,
   centroids: number[],
-  assignments: BlogType[]
+  assignments: BlogType[],
+  old_assignments: BlogType[][]
 }
 
 export type BlogType = {

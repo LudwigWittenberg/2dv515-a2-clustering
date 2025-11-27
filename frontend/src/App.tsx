@@ -8,6 +8,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true)
 
   const URL = 'http://localhost:8000/api/blogs'
+  // const URL = 'http://backend:8000/api/blogs'
 
   useEffect(() => {
     const getData = async () => {
@@ -21,6 +22,7 @@ function App() {
 
   return (
     <>
+      <h1 className="center title">2d515 Assignment 2</h1>
       {isLoading ? (
         <div className="center">
           <h1>Loading...</h1>

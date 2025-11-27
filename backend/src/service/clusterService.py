@@ -8,7 +8,7 @@ from utils.word_count import word_count
 # Variables
 ###############
 NUM_CLUSTERS = 5
-MAX_ITERATIONS = 20
+# MAX_ITERATIONS = 20
 NUMBER_OF_WORDS = 0
 
 def get_clusters():  
@@ -21,16 +21,24 @@ def get_clusters():
   
   clusters = _create_cluster(min_values, max_values)
   
-  for i in range(MAX_ITERATIONS):
+  ALL_CLUSTER_SAME = False
+  
+  index = 0
+  
+  while(not ALL_CLUSTER_SAME):
     _clear_assignments(clusters)
     _assign_blogs_to_clusters(clusters, blogs)
     _recalculate_centroids(clusters)
     
-    print(f"Iteration: {i}")
+    ALL_CLUSTER_SAME = _is_all_clusters_same(clusters)
+    
+    print(f"Iteration: {index}")
     for cluster in clusters:
       print(f"Cluster {cluster.name}, Total Blogs: {cluster.num_assignments}")
-    
+      
     print()
+    
+    index += 1
   
   return clusters
 
@@ -117,4 +125,9 @@ def _recalculate_centroids(clusters):
       average /= len(blogs)
       
       cluster.set_word_count(index, average)
-        
+
+def _is_all_clusters_same(clusters):
+  for cluster in clusters:
+    if not cluster.is_assignments_same():
+      return False
+  return True
